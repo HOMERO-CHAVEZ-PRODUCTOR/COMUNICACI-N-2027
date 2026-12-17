@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GRADUACIÓN | COMUNICACIÓN 2027</title>
+
+    <!-- Tipografías: Pinyon Script para caligrafía dorada, Cormorant Garamond editorial y Montserrat para lectura -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            /* Paleta Comunicación: Negro Mate Obsidiana, Solapa Carbón, Papel Algodón Marfil, Dorado Champaña y Bronce Menú */
+            --com-obsidian: #0C0D0F;        /* Negro mate profundo del sobre y bolsillo */
+            --com-obsidian-soft: #16181C;   /* Superficie oscura secundaria */
+            --com-charcoal: #26292E;        /* Tono carbón de la solapa diagonal exterior */
+            --com-ivory: #F5F1E9;           /* Papel algodón texturizado del inserto */
+            --com-ivory-deep: #EAE3D5;      /* Tono cálido de apoyo */
+            --com-gold: #C8A464;            /* Dorado champaña de caligrafía y fecha */
+            --com-gold-bright: #E6CB97;     /* Destello metálico del sello de lacre */
+            --com-gold-deep: #947139;       /* Sombra dorada */
+            --com-bronze: #99794D;          /* Bronce cálido inspirado en la tarjeta de menú */
+            --com-ink: #1C1D20;             /* Tinta carbón sobre papel marfil */
+            --com-ink-soft: #4D4F54;        /* Tinta secundaria */
+            --com-hairline-dark: rgba(200, 164, 100, 0.25);
+            --com-hairline-light: rgba(28, 29, 32, 0.16);
+
+            --transition-refined: all 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* --- ARQUITECTURA BASE --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--com-ivory);
+            line-height: 1.8;
+            overflow-x: hidden;
+            background-color: var(--com-obsidian);
+            background-image:
+                radial-gradient(circle at 80% 10%, rgba(153, 121, 77, 0.08) 0%, transparent 45%),
+                radial-gradient(circle at 15% 60%, rgba(38, 41, 46, 0.25) 0%, transparent 50%);
+        }
+
+        /* --- ANIMACIÓN ON-SCROLL --- */
+        .reveal-node {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 1s cubic-bezier(0.22, 1, 0.36, 1), transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: opacity, transform;
+        }
+
+        .reveal-node.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .delay-1 { transition-delay: 0.08s; }
+        .delay-2 { transition-delay: 0.18s; }
+        .delay-3 { transition-delay: 0.28s; }
+
+        /* --- PORTADA: SOBRE TRÍPTICO NEGRO MATE CON SOLAPA DIAGONAL, LACRE Y NUBE --- */
+        header.trifold-hero {
+            min-height: 100vh;
+            padding: clamp(20px, 4vw, 48px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .envelope-stage-frame {
+            position: relative;
+            width: 100%;
+            max-width: 1080px;
+            min-height: 660px;
+            background-color: #08090B;
+            background-image:
+                radial-gradient(circle at 75% 48%, rgba(38, 41, 46, 0.38) 0%, rgba(8, 9, 11, 0.98) 78%);
+            border: 1px solid rgba(200, 164, 100, 0.2);
+            box-shadow: 0 36px 80px rgba(0, 0, 0, 0.72);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+        }
+
+        /* Solapa triangular izquierda color carbón mate (IMG_1868) */
+        .diagonal-flap-layer {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(125deg, #2D3036 0%, #1F2126 55%, #16181B 100%);
+            clip-path: polygon(0 0, 29% 0, 48% 50%, 27% 100%, 0 100%);
+            box-shadow: 16px 0 45px rgba(0, 0, 0, 0.65);
+            z-index: 2;
+        }
+
+        /* Borde fino luminoso a lo largo del pliegue diagonal */
+        .diagonal-flap-shadow {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.55);
+            clip-path: polygon(0 0, 29.4% 0, 48.6% 50%, 27.4% 100%, 0 100%);
+            z-index: 1;
+        }
+
+        /* Conjunto de sello de lacre dorado y flor nube seca */
+        .seal-botanical-group {
+            position: absolute;
+            left: 48%;
+            top: 50%;
+            transform: translate(-50%, -56%);
+            width: 155px;
+            height: 190px;
+            z-index: 5;
+            pointer-events: none;
+            filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.72));
+        }
+
+        /* Tipografía de portada en la cara derecha del sobre negro */
+        .cover-typography {
+            position: relative;
+            z-index: 4;
+            width: 48%;
+            padding: 50px clamp(28px, 5vw, 72px) 50px 24px;
+            text-align: center;
+        }
+
+        .cover-eyebrow {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(0.9rem, 1.8vw, 1.1rem);
+            font-weight: 500;
+            letter-spacing: 0.48em;
+            color: rgba(245, 241, 233, 0.78);
+            text-transform: uppercase;
+            padding-left: 0.48em;
+            margin-bottom: 18px;
+        }
+
+        .cover-script-title {
+            font-family: 'Pinyon Script', cursive;
+            font-size: clamp(3.3rem, 6.2vw, 5.1rem);
+            font-weight: 400;
+            line-height: 1.18;
+            background: linear-gradient(135deg, var(--com-gold-deep) 0%, var(--com-gold-bright) 48%, var(--com-gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            padding: 6px 8px;
+            margin-bottom: 18px;
+        }
+
+        .cover-date-line {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(1.35rem, 2.6vw, 1.75rem);
+            font-weight: 500;
+            letter-spacing: 0.18em;
+            color: var(--com-gold);
+            margin-bottom: 26px;
+        }
+
+        .cover-hairline {
+            width: 64px;
+            height: 1px;
+            background: var(--com-gold);
+            margin: 0 auto 20px;
+            opacity: 0.7;
+        }
+
+        .cover-venue-tag {
+            font-size: 0.72rem;
+            letter-spacing: 0.34em;
+            color: rgba(245, 241, 233, 0.65);
+            text-transform: uppercase;
+        }
+
+        /* --- CONTENEDOR GENERAL --- */
+        .container {
+            max-width: 940px;
+            margin: 0 auto;
+            padding: 85px 20px 50px;
+            position: relative;
+            z-index: 10;
+        }
+
+        section {
+            margin-bottom: 125px;
+        }
+
+        /* --- ENCABEZADOS DE SECCIÓN --- */
+        .section-heading {
+            text-align: center;
+            margin-bottom: 56px;
+        }
+
+        .section-heading .kicker {
+            display: block;
+            font-size: 0.7rem;
+            font-weight: 500;
+            letter-spacing: 0.42em;
+            text-transform: uppercase;
+            color: var(--com-gold);
+            margin-bottom: 10px;
+        }
+
+        .section-heading h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2rem, 4.8vw, 2.75rem);
+            font-weight: 500;
+            letter-spacing: 0.28em;
+            color: var(--com-ivory);
+            text-transform: uppercase;
+            padding-left: 0.28em;
+        }
+
+        .section-heading .gold-rule {
+            width: 56px;
+            height: 1px;
+            background: var(--com-gold);
+            margin: 18px auto 0;
+            opacity: 0.8;
+        }
+
+        /* --- PLIEGO INTERIOR: TARJETA MARFIL CON PESTAÑAS DE BOLSILLO DIAGONALES (IMG_1869) --- */
+        .pocket-folder-shell {
+            position: relative;
+            max-width: 680px;
+            margin: 0 auto;
+            background: #08090B;
+            padding: 18px 18px 26px;
+            border: 1px solid rgba(200, 164, 100, 0.22);
+            box-shadow: 0 32px 75px rgba(0, 0, 0, 0.65);
+            overflow: hidden;
+        }
+
+        .ivory-linen-insert {
+            position: relative;
+            background-color: var(--com-ivory);
+            /* Textura sutil de papel algodón tramado */
+            background-image:
+                repeating-linear-gradient(0deg, rgba(28, 29, 32, 0.025) 0px, rgba(28, 29, 32, 0.025) 1px, transparent 1px, transparent 3px),
+                repeating-linear-gradient(90deg, rgba(28, 29, 32, 0.025) 0px, rgba(28, 29, 32, 0.025) 1px, transparent 1px, transparent 3px);
+            color: var(--com-ink);
+            padding: 78px clamp(26px, 6vw, 68px) 92px;
+            text-align: center;
+            box-shadow: inset 0 0 0 1px rgba(200, 164, 100, 0.22);
+        }
+
+        /* Pestañas triangulares negras inferiores que abrazan el inserto */
+        .pocket-tab-left,
+        .pocket-tab-right {
+            position: absolute;
+            bottom: 0;
+            width: 112px;
+            height: 112px;
+            background: linear-gradient(135deg, #16181C 0%, #08090B 70%);
+            z-index: 4;
+            pointer-events: none;
+        }
+
+        .pocket-tab-left {
+            left: 0;
+            clip-path: polygon(0 0, 0 100%, 100% 100%);
+            box-shadow: 4px -4px 16px rgba(0, 0, 0, 0.28);
+        }
+
+        .pocket-tab-right {
+            right: 0;
+            clip-path: polygon(100% 0, 0 100%, 100% 100%);
+            box-shadow: -4px -4px 16px rgba(0, 0, 0, 0.28);
+        }
+
+        .insert-graduacion {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(1rem, 2.8vw, 1.32rem);
+            font-weight: 600;
+            letter-spacing: 0.48em;
+            color: var(--com-ink);
+            text-transform: uppercase;
+            padding-left: 0.48em;
+            margin-bottom: 20px;
+        }
+
+        .insert-script-name {
+            font-family: 'Pinyon Script', cursive;
+            font-size: clamp(3.3rem, 8.2vw, 4.9rem);
+            font-weight: 400;
+            line-height: 1.15;
+            background: linear-gradient(135deg, #8F6C32 0%, var(--com-gold) 48%, #9B773B 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 30px;
+            padding: 4px 10px;
+        }
+
+        .insert-date-gold {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(1.85rem, 4.6vw, 2.35rem);
+            font-weight: 600;
+            letter-spacing: 0.14em;
+            color: #9F7C40;
+            line-height: 1.2;
+        }
+
+        .insert-hour-gold {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(1.3rem, 3.4vw, 1.55rem);
+            font-weight: 500;
+            letter-spacing: 0.06em;
+            color: #9F7C40;
+            margin-top: 6px;
+            margin-bottom: 36px;
+        }
+
+        .insert-copy {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(1.16rem, 2.8vw, 1.32rem);
+            font-weight: 600;
+            line-height: 1.58;
+            color: var(--com-ink);
+            max-width: 440px;
+            margin: 0 auto 26px;
+        }
+
+        .insert-venue-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(1.42rem, 3.8vw, 1.85rem);
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            color: var(--com-ink);
+            margin-bottom: 12px;
+        }
+
+        .insert-venue-address {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.06rem;
+            font-weight: 600;
+            line-height: 1.48;
+            color: var(--com-ink-soft);
+            max-width: 410px;
+            margin: 0 auto 28px;
+        }
+
+        .insert-dresscode {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.12rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            color: var(--com-ink);
+            margin-bottom: 34px;
+        }
+
+        .btn-obsidian-outline {
+            display: inline-block;
+            padding: 14px 40px;
+            border: 1px solid var(--com-ink);
+            color: var(--com-ink);
+            background: transparent;
+            text-decoration: none;
+            font-size: 0.74rem;
+            font-weight: 500;
+            letter-spacing: 0.28em;
+            text-transform: uppercase;
+            transition: var(--transition-refined);
+            position: relative;
+            z-index: 6;
+        }
+
+        .btn-obsidian-outline:hover {
+            background: var(--com-ink);
+            color: var(--com-ivory);
+        }
+
+        /* --- PROGRAMA / ITINERARIO EN FILAS EDITORIALES --- */
+        .program-ledger {
+            background-color: var(--com-obsidian-soft);
+            border: 1px solid var(--com-hairline-dark);
+            border-top: 2px solid var(--com-gold);
+            padding: clamp(32px, 5vw, 56px) clamp(22px, 5vw, 58px);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+        }
+
+        .program-row {
+            display: grid;
+            grid-template-columns: 220px 1fr;
+            gap: 24px;
+            align-items: center;
+            padding: 22px 10px;
+            border-bottom: 1px solid rgba(200, 164, 100, 0.16);
+            transition: var(--transition-refined);
+        }
+
+        .program-row:last-child {
+            border-bottom: none;
+        }
+
+        .program-row:hover {
+            background: rgba(200, 164, 100, 0.05);
+            padding-left: 18px;
+        }
+
+        .program-time {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.25rem;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            color: var(--com-gold);
+            white-space: nowrap;
+        }
+
+        .program-event {
+            text-align: left;
+            border-left: 1px solid rgba(200, 164, 100, 0.28);
+            padding-left: 26px;
+        }
+
+        .program-event h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.94rem;
+            font-weight: 500;
+            letter-spacing: 0.22em;
+            color: var(--com-ivory);
+            text-transform: uppercase;
+        }
+
+        .program-note {
+            display: inline-block;
+            margin-top: 6px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.08rem;
+            font-style: italic;
+            letter-spacing: 0.06em;
+            color: var(--com-gold-bright);
+            opacity: 0.9;
+        }
+
+        /* --- MENÚ CON LOMO BRONCE Y TIPOGRAFÍA VERTICAL (CAPTURA 4.30.41) --- */
+        .menu-editorial-frame {
+            display: grid;
+            grid-template-columns: 92px 1fr;
+            background-color: var(--com-bronze);
+            background-image: linear-gradient(155deg, #A38354 0%, #8E6E43 100%);
+            color: var(--com-ivory);
+            box-shadow: 0 26px 65px rgba(0, 0, 0, 0.48);
+            border: 1px solid rgba(230, 203, 151, 0.28);
+            margin-bottom: 26px;
+            overflow: hidden;
+        }
+
+        .menu-vertical-spine {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-right: 1px solid rgba(245, 241, 233, 0.22);
+            padding: 32px 0;
+        }
+
+        .menu-vertical-spine span {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 4.5rem;
+            font-weight: 600;
+            line-height: 0.9;
+            letter-spacing: 0.08em;
+            color: var(--com-ivory);
+            writing-mode: vertical-rl;
+            transform: rotate(180deg);
+            user-select: none;
+            opacity: 0.95;
+        }
+
+        .menu-courses-body {
+            padding: clamp(38px, 5vw, 58px) clamp(26px, 5vw, 56px);
+        }
+
+        .course-entry {
+            margin-bottom: 28px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(245, 241, 233, 0.16);
+        }
+
+        .course-entry:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .course-entry span {
+            display: block;
+            font-size: 0.74rem;
+            font-weight: 600;
+            letter-spacing: 0.26em;
+            text-transform: uppercase;
+            color: #FFFDF8;
+            margin-bottom: 6px;
+        }
+
+        .course-entry p {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.32rem;
+            font-weight: 500;
+            line-height: 1.5;
+            color: rgba(255, 252, 245, 0.95);
+        }
+
+        .menu-variants-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .menu-variant-card {
+            background-color: var(--com-ivory);
+            color: var(--com-ink);
+            padding: 40px 30px;
+            border-left: 3px solid var(--com-bronze);
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.32);
+        }
+
+        .menu-variant-card h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: var(--com-bronze);
+            margin-bottom: 14px;
+        }
+
+        .menu-variant-card p {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.24rem;
+            font-weight: 600;
+            color: var(--com-ink);
+            line-height: 1.65;
+        }
+
+        /* --- DETALLES Y RECOMENDACIONES --- */
+        .details-notch-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+            gap: 24px;
+        }
+
+        .detail-notch-card {
+            position: relative;
+            background-color: var(--com-obsidian-soft);
+            border: 1px solid var(--com-hairline-dark);
+            padding: 36px 28px;
+            transition: var(--transition-refined);
+        }
+
+        /* Sutiles escuadras doradas en esquinas opuestas */
+        .detail-notch-card::before,
+        .detail-notch-card::after {
+            content: '';
+            position: absolute;
+            width: 14px;
+            height: 14px;
+            border-color: var(--com-gold);
+            border-style: solid;
+            opacity: 0.55;
+            transition: var(--transition-refined);
+        }
+
+        .detail-notch-card::before {
+            top: -1px;
+            left: -1px;
+            border-width: 1px 0 0 1px;
+        }
+
+        .detail-notch-card::after {
+            bottom: -1px;
+            right: -1px;
+            border-width: 0 1px 1px 0;
+        }
+
+        .detail-notch-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(200, 164, 100, 0.55);
+        }
+
+        .detail-notch-card:hover::before,
+        .detail-notch-card:hover::after {
+            width: 26px;
+            height: 26px;
+            opacity: 1;
+        }
+
+        .detail-index {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--com-gold);
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .detail-notch-card h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            color: var(--com-ivory);
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .detail-notch-card p {
+            font-size: 0.86rem;
+            font-weight: 300;
+            color: rgba(245, 241, 233, 0.76);
+            line-height: 1.72;
+        }
+
+        /* --- BOTÓN DE MÚSICA --- */
+        #music-btn {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            z-index: 5000;
+            border: 1px solid var(--com-gold);
+            background: rgba(12, 13, 15, 0.92);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            color: var(--com-gold);
+            transition: var(--transition-refined);
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
+        }
+
+        #music-btn:hover {
+            background: var(--com-gold);
+            color: var(--com-obsidian);
+            transform: scale(1.08);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            padding: 80px 20px;
+            text-align: center;
+            border-top: 1px solid var(--com-hairline-dark);
+            background: #08090B;
+        }
+
+        footer .footer-script {
+            font-family: 'Pinyon Script', cursive;
+            font-size: 2.9rem;
+            color: var(--com-gold);
+            line-height: 1.15;
+            margin-bottom: 8px;
+        }
+
+        footer p {
+            font-size: 0.72rem;
+            letter-spacing: 0.4em;
+            color: rgba(245, 241, 233, 0.65);
+            text-transform: uppercase;
+        }
+
+        /* --- RESPONSIVO MÓVIL --- */
+        @media (max-width: 768px) {
+            .envelope-stage-frame {
+                min-height: 82vh;
+                flex-direction: column;
+                justify-content: flex-end;
+            }
+            .diagonal-flap-layer {
+                clip-path: polygon(0 0, 100% 0, 100% 24%, 50% 41%, 0 24%);
+                background: linear-gradient(180deg, #2D3036 0%, #1C1E22 100%);
+            }
+            .diagonal-flap-shadow {
+                clip-path: polygon(0 0, 100% 0, 100% 24.8%, 50% 42%, 0 24.8%);
+            }
+            .seal-botanical-group {
+                left: 50%;
+                top: 41%;
+                transform: translate(-50%, -62%) scale(0.76);
+            }
+            .cover-typography {
+                width: 100%;
+                padding: 20px 24px 58px;
+                margin-top: 44%;
+            }
+            .pocket-folder-shell {
+                padding: 12px 12px 18px;
+            }
+            .ivory-linen-insert {
+                padding: 58px 22px 76px;
+            }
+            .pocket-tab-left,
+            .pocket-tab-right {
+                width: 68px;
+                height: 68px;
+            }
+            .program-row {
+                grid-template-columns: 1fr;
+                gap: 6px;
+                padding: 20px 6px;
+                text-align: center;
+            }
+            .program-event {
+                text-align: center;
+                border-left: none;
+                padding-left: 0;
+            }
+            .menu-editorial-frame {
+                grid-template-columns: 1fr;
+            }
+            .menu-vertical-spine {
+                border-right: none;
+                border-bottom: 1px solid rgba(245, 241, 233, 0.22);
+                padding: 18px 0;
+            }
+            .menu-vertical-spine span {
+                writing-mode: horizontal-tb;
+                transform: none;
+                font-size: 2.8rem;
+                letter-spacing: 0.24em;
+            }
+            section {
+                margin-bottom: 92px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- AUDIO -->
+    <audio id="gradAudio" loop preload="auto" playsinline>
+        <source src="musica.mp3" type="audio/mpeg">
+    </audio>
+    <button id="music-btn" onclick="gestionarMusica()" aria-label="Controlar música">🔇</button>
+
+    <!-- PORTADA: SOBRE TRÍPTICO NEGRO MATE CON SOLAPA DIAGONAL, SELLO DORADO Y FLOR NUBE -->
+    <header class="trifold-hero">
+        <div class="envelope-stage-frame">
+            <div class="diagonal-flap-shadow"></div>
+            <div class="diagonal-flap-layer"></div>
+
+            <!-- Flor nube seca detrás del sello de lacre dorado botánico -->
+            <svg class="seal-botanical-group" viewBox="0 0 160 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <defs>
+                    <radialGradient id="comWaxGrad" cx="35%" cy="30%" r="70%">
+                        <stop offset="0%" stop-color="#F0DBAF"/>
+                        <stop offset="52%" stop-color="#C8A464"/>
+                        <stop offset="100%" stop-color="#8B6830"/>
+                    </radialGradient>
+                </defs>
+
+                <!-- Tallos secos de flor nube (gypsophila) -->
+                <g stroke="#C6A164" stroke-width="1.35" stroke-linecap="round">
+                    <path d="M74 118 L52 46"/>
+                    <path d="M77 118 L70 30"/>
+                    <path d="M80 118 L86 24"/>
+                    <path d="M84 118 L108 42"/>
+                    <path d="M88 118 L120 64"/>
+                    <path d="M62 78 L44 64"/>
+                    <path d="M71 58 L58 40"/>
+                    <path d="M84 54 L99 34"/>
+                    <path d="M98 76 L116 58"/>
+                    <path d="M68 92 L50 84"/>
+                </g>
+
+                <!-- Ramilletes de flor nube crema -->
+                <g>
+                    <!-- Cluster izq bajo -->
+                    <circle cx="44" cy="64" r="5" fill="#F2E7D0"/>
+                    <circle cx="39" cy="67" r="3.5" fill="#FDF8EE"/>
+                    <circle cx="49" cy="60" r="3.2" fill="#E3D2B1"/>
+                    <circle cx="50" cy="84" r="4.5" fill="#F6EEDB"/>
+                    <circle cx="46" cy="87" r="2.8" fill="#FFFDF7"/>
+                    <!-- Cluster izq alto -->
+                    <circle cx="52" cy="46" r="5.5" fill="#F7EEDB"/>
+                    <circle cx="47" cy="43" r="3.6" fill="#E5D5B6"/>
+                    <circle cx="57" cy="41" r="4" fill="#FFF9EE"/>
+                    <circle cx="58" cy="39" r="3.8" fill="#EFE1C7"/>
+                    <!-- Cluster centro alto -->
+                    <circle cx="70" cy="30" r="5.6" fill="#FBF4E6"/>
+                    <circle cx="65" cy="33" r="3.6" fill="#E4D3B2"/>
+                    <circle cx="74" cy="26" r="3.8" fill="#F2E4C8"/>
+                    <circle cx="86" cy="24" r="6" fill="#F9F0DE"/>
+                    <circle cx="92" cy="28" r="4" fill="#E3D1AE"/>
+                    <circle cx="81" cy="20" r="3.6" fill="#FFFDF8"/>
+                    <!-- Cluster centro der -->
+                    <circle cx="99" cy="34" r="5.2" fill="#F5EBD6"/>
+                    <circle cx="104" cy="37" r="3.3" fill="#FFFBF2"/>
+                    <circle cx="108" cy="42" r="5.8" fill="#F2E5C9"/>
+                    <circle cx="114" cy="46" r="3.8" fill="#FFF8EA"/>
+                    <circle cx="103" cy="45" r="3.4" fill="#E1CEAA"/>
+                    <!-- Cluster der bajo -->
+                    <circle cx="116" cy="58" r="5" fill="#F6ECDA"/>
+                    <circle cx="121" cy="64" r="5.6" fill="#FBF4E6"/>
+                    <circle cx="126" cy="61" r="3.5" fill="#E5D4B3"/>
+                    <circle cx="117" cy="68" r="3.4" fill="#FFFDF7"/>
+                    <circle cx="75" cy="68" r="4.5" fill="#F4E7CF"/>
+                    <circle cx="92" cy="66" r="4.2" fill="#FBF4E6"/>
+                    <circle cx="64" cy="58" r="3.8" fill="#F4E8D2"/>
+                    <circle cx="94" cy="48" r="4.4" fill="#F9F1DF"/>
+                </g>
+
+                <!-- Sello de lacre dorado orgánico -->
+                <path d="M80 94C97 93 113 101 122 114C130 126 130 144 123 158C115 172 100 181 84 182C67 183 51 177 42 164C33 152 32 135 38 120C44 105 61 95 80 94Z" fill="url(#comWaxGrad)"/>
+                <circle cx="80" cy="138" r="34" stroke="#9A7537" stroke-width="2" fill="rgba(240, 219, 175, 0.2)"/>
+                <!-- Relieve de rama botánica -->
+                <path d="M80 160C80 144 80 128 80 114" stroke="#85622A" stroke-width="2" stroke-linecap="round"/>
+                <path d="M80 148C72 145 67 139 66 133C72 134 77 139 80 148Z" fill="#926D32"/>
+                <path d="M80 142C88 139 93 133 94 127C88 128 83 133 80 142Z" fill="#926D32"/>
+                <path d="M80 132C73 129 69 124 69 119C74 120 78 124 80 132Z" fill="#926D32"/>
+                <path d="M80 126C87 123 91 118 91 113C86 114 82 118 80 126Z" fill="#926D32"/>
+            </svg>
+
+            <div class="cover-typography reveal-node">
+                <div class="cover-eyebrow">Graduación</div>
+                <h1 class="cover-script-title">Comunicación</h1>
+                <div class="cover-date-line">16 . 01 . 2027</div>
+                <div class="cover-hairline"></div>
+                <p class="cover-venue-tag">Hacienda El Coecillo</p>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <main>
+
+            <!-- APARTADO MISA (OCULTO HASTA CONFIRMACIÓN)
+            <section class="reveal-node">
+                <div class="program-ledger" style="text-align: center;">
+                    <span class="kicker" style="color: var(--com-gold); font-size: 0.72rem; letter-spacing: 0.36em; text-transform: uppercase; display: block; margin-bottom: 10px;">Ceremonia Religiosa</span>
+                    <h2 style="font-family: 'Cormorant Garamond', serif; font-size: 2rem; letter-spacing: 0.2em; color: var(--com-ivory); margin-bottom: 14px;">MISA</h2>
+                    <p style="font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; color: rgba(245, 241, 233, 0.85); margin-bottom: 24px;">
+                        Templo por confirmar · 16 de Enero de 2027
+                    </p>
+                    <a href="#" target="_blank" class="btn-obsidian-outline" style="border-color: var(--com-gold); color: var(--com-gold);">Ver Ubicación</a>
+                </div>
+            </section>
+            -->
+
+            <!-- TARJETA PRINCIPAL: INSERTO MARFIL EN BOLSILLO NEGRO (IMG_1869) -->
+            <section class="reveal-node">
+                <div class="pocket-folder-shell">
+                    <div class="pocket-tab-left"></div>
+                    <div class="pocket-tab-right"></div>
+
+                    <div class="ivory-linen-insert">
+                        <div class="insert-graduacion">GRADUACIÓN</div>
+                        <div class="insert-script-name">Comunicación</div>
+
+                        <div class="insert-date-gold">16 . 01 . 2027</div>
+                        <div class="insert-hour-gold">18:00 Hrs.</div>
+
+                        <p class="insert-copy">
+                            Agradecemos su presencia a la cena de gala con motivo de nuestra graduación que se llevará a cabo en la
+                        </p>
+
+                        <h2 class="insert-venue-name">Hacienda El Coecillo</h2>
+                        <p class="insert-venue-address">
+                            Hda. del Coecillo #137, Delegación Santa María Totoltepec,<br>
+                            50200 Santa María Totoltepec, Méx.
+                        </p>
+
+                        <div class="insert-dresscode">Etiqueta: Formal</div>
+
+                        <a href="https://maps.app.goo.gl/SRsryfGWXiWBjFKs5" target="_blank" class="btn-obsidian-outline">Ver Ubicación</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PROGRAMA OFICIAL COMUNICACIÓN -->
+            <section class="reveal-node">
+                <div class="section-heading">
+                    <span class="kicker">Hacienda El Coecillo</span>
+                    <h2>Programa</h2>
+                    <div class="gold-rule"></div>
+                </div>
+
+                <div class="program-ledger">
+                    <div class="program-row reveal-node delay-1">
+                        <div class="program-time">06:00 PM – 06:30 PM</div>
+                        <div class="program-event">
+                            <h3>Recepción</h3>
+                        </div>
+                    </div>
+                    <div class="program-row reveal-node delay-2">
+                        <div class="program-time">06:30 PM</div>
+                        <div class="program-event">
+                            <h3>Cena</h3>
+                        </div>
+                    </div>
+                    <div class="program-row reveal-node delay-3">
+                        <div class="program-time">07:35 PM</div>
+                        <div class="program-event">
+                            <h3>Palabras</h3>
+                        </div>
+                    </div>
+                    <div class="program-row reveal-node delay-1">
+                        <div class="program-time">07:40 PM</div>
+                        <div class="program-event">
+                            <h3>Brindis</h3>
+                        </div>
+                    </div>
+                    <div class="program-row reveal-node delay-2">
+                        <div class="program-time">07:45 PM</div>
+                        <div class="program-event">
+                            <h3>Se abre pista</h3>
+                        </div>
+                    </div>
+                    <div class="program-row reveal-node delay-3">
+                        <div class="program-time">09:00 PM</div>
+                        <div class="program-event">
+                            <h3>Carrito de shots</h3>
+                        </div>
+                    </div>
+                    <div class="program-row reveal-node delay-1">
+                        <div class="program-time">09:00 PM</div>
+                        <div class="program-event">
+                            <h3>Personaje concepto</h3>
+                            <span class="program-note">(Dr. Simi Chapulín Colorado)</span>
+                        </div>
+                    </div>
+                    <div class="program-row reveal-node delay-2">
+                        <div class="program-time">10:00 PM</div>
+                        <div class="program-event">
+                            <h3>Tornafiesta</h3>
+                            <span class="program-note">(Chilaquiles)</span>
+                        </div>
+                    </div>
+                    <div class="program-row reveal-node delay-3">
+                        <div class="program-time">12:00 AM</div>
+                        <div class="program-event">
+                            <h3>Fin</h3>
+                        </div>
+                    </div>
+                    <div class="program-row reveal-node delay-1">
+                        <div class="program-time">12:00 AM – 01:00 AM</div>
+                        <div class="program-event">
+                            <h3>Desalojo</h3>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- MENÚ OFICIAL COMUNICACIÓN -->
+            <section class="reveal-node">
+                <div class="section-heading">
+                    <span class="kicker">Cena de Gala</span>
+                    <h2>Menú</h2>
+                    <div class="gold-rule"></div>
+                </div>
+
+                <div class="menu-editorial-frame reveal-node delay-1">
+                    <div class="menu-vertical-spine">
+                        <span>Menú</span>
+                    </div>
+                    <div class="menu-courses-body">
+                        <div class="course-entry">
+                            <span>Primer Tiempo</span>
+                            <p>Ensalada Santa Lucía</p>
+                        </div>
+                        <div class="course-entry">
+                            <span>Segundo Tiempo</span>
+                            <p>Pasta fussilli al chipotle</p>
+                        </div>
+                        <div class="course-entry">
+                            <span>Plato Fuerte</span>
+                            <p>Pollo Alfredo</p>
+                        </div>
+                        <div class="course-entry">
+                            <span>Guarniciones</span>
+                            <p>Puré de papa con un toque de nuez moscada<br>Atadito de verduras con tocino</p>
+                        </div>
+                        <div class="course-entry">
+                            <span>Postre</span>
+                            <p>Fresas flameadas con helado de vainilla y lluvia de nuez caramelizada</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-variants-grid">
+                    <div class="menu-variant-card reveal-node delay-2">
+                        <h4>Menú Vegetariano y Vegano</h4>
+                        <p>Lasagna de vegetales</p>
+                    </div>
+                    <div class="menu-variant-card reveal-node delay-3">
+                        <h4>Menú Infantil</h4>
+                        <p>Pasta codito jamón y crema<br>Papas a la francesa<br>Hamburguesa</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- DETALLES Y RECOMENDACIONES -->
+            <section class="reveal-node">
+                <div class="section-heading">
+                    <span class="kicker">Información Importante</span>
+                    <h2>Detalles</h2>
+                    <div class="gold-rule"></div>
+                </div>
+
+                <div class="details-notch-grid">
+                    <div class="detail-notch-card reveal-node delay-1">
+                        <span class="detail-index">01</span>
+                        <h4>Clima y Protección</h4>
+                        <p>Le sugerimos encarecidamente tomar precauciones e ir abrigados ante el clima del lugar.</p>
+                    </div>
+                    <div class="detail-notch-card reveal-node delay-2">
+                        <span class="detail-index">02</span>
+                        <h4>Valet Parking</h4>
+                        <p>Servicio externo a HC, con costo adicional por auto.</p>
+                    </div>
+                    <div class="detail-notch-card reveal-node delay-3">
+                        <span class="detail-index">03</span>
+                        <h4>Menús Especiales</h4>
+                        <p>Si requiere menú vegano, vegetariano o por alergias, solicítelo directamente con el comité organizador en la selección de mesas.</p>
+                    </div>
+                    <div class="detail-notch-card reveal-node delay-1">
+                        <span class="detail-index">04</span>
+                        <h4>Acceso Único</h4>
+                        <p>Considere que el recinto cuenta con un solo acceso habilitado para la entrada.</p>
+                    </div>
+                    <div class="detail-notch-card reveal-node delay-2">
+                        <span class="detail-index">05</span>
+                        <h4>Áreas de Fumar</h4>
+                        <p>Recordamos que el consumo de tabaco está restringido exclusivamente a las áreas exteriores.</p>
+                    </div>
+                    <div class="detail-notch-card reveal-node delay-3">
+                        <span class="detail-index">06</span>
+                        <h4>Kit y Guardarropa</h4>
+                        <p>No hay servicio de guardarropa. El kit de graduado será entregado en la entrada.</p>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <footer class="reveal-node">
+        <div class="footer-script">Comunicación</div>
+        <p>GRADUACIÓN 2027</p>
+    </footer>
+
+    <script>
+        /* --- ANIMACIÓN ON-SCROLL --- */
+        document.addEventListener('DOMContentLoaded', () => {
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.12
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.reveal-node').forEach(node => {
+                observer.observe(node);
+            });
+        });
+
+        /* --- CONTROL DE MÚSICA --- */
+        const audio = document.getElementById('gradAudio');
+        const btn = document.getElementById('music-btn');
+
+        function intentarReproducir() {
+            if (audio.paused) {
+                audio.play().then(() => {
+                    btn.innerHTML = "🔊";
+                }).catch(() => {
+                    btn.innerHTML = "🔇";
+                });
+            }
+        }
+
+        function gestionarMusica() {
+            if (audio.paused) {
+                if (audio.readyState === 0) audio.load();
+                audio.play().then(() => {
+                    btn.innerHTML = "🔊";
+                }).catch(err => console.log("Error al reproducir:", err));
+            } else {
+                audio.pause();
+                btn.innerHTML = "🔇";
+            }
+        }
+
+        window.addEventListener('load', intentarReproducir);
+
+        ['click', 'touchstart', 'scroll'].forEach(evt => {
+            document.addEventListener(evt, intentarReproducir, { once: true });
+        });
+    </script>
+</body>
+</html>
